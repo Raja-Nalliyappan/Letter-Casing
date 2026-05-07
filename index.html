@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Text Tools</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .time-banner {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)),
+                url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .time-overlay {
+            width: 100%;
+            padding: 20px;
+        }
+
+        .main-time {
+            font-size: 100px;
+            color: #fff;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .main-date {
+            font-size: 34px;
+            color: #fff;
+            margin-top: 8px;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ea580c;
+            font-size: 42px;
+        }
+
+        .top-input {
+            margin-bottom: 30px;
+        }
+
+        .translate-result-box {
+            min-height: 300px;
+        }
+
+        textarea {
+            font-family: 'Times New Roman', Times, serif;
+            width: 100%;
+            border: none;
+            outline: none;
+            border-radius: 20px;
+            padding: 22px;
+            font-size: 18px;
+            resize: vertical;
+            background: #fff;
+            color: #444;
+            line-height: 1.8;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        textarea:focus {
+            box-shadow: 0 4px 18px rgba(255, 120, 80, 0.25);
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .panel {
+            padding: 22px;
+            border-radius: 22px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .translate-top {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        select {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #fff;
+            outline: none;
+            font-size: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .case-item {
+            margin-bottom: 20px;
+        }
+
+        .case-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: yellow;
+            margin-bottom: 10px;
+        }
+
+        .result-box {
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .output {
+            flex: 1;
+            width: 100%;
+            font-size: 20px;
+            line-height: 1.8;
+            color: white;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        button {
+            border: none;
+            outline: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+            min-width: 110px;
+            flex-shrink: 0;
+        }
+
+        .copied {
+            background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+        }
+
+        .time-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .time-side {
+            flex: 1;
+            text-align: center;
+        }
+
+        .country-label {
+            color: #fff;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .us-main-time {
+            font-size: 70px;
+        }
+
+        .us-main-date {
+            font-size: 28px;
+        }
+
+        @media(max-width:900px) {
+            .time-flex {
+                flex-direction: column;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .result-box {
+                flex-direction: column;
+            }
+
+            .translate-top {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .main-time {
+                font-size: 55px;
+            }
+
+            .main-date {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="time-overlay">
+        <div class="time-flex">
+
+            <div class="time-side">
+                <div class="country-label">India</div>
+                <div class="main-time" id="indiaTime">00:00:00</div>
+                <div class="main-date" id="indiaDate">Friday, May 8</div>
+            </div>
+
+            <div class="time-side">
+                <div class="country-label">United States</div>
+                <div class="main-time us-main-time" id="usTime">00:00:00</div>
+                <div class="main-date us-main-date" id="usDate">Friday, May 8</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+
+            <div class="top-input">
+                <textarea id="inputText" placeholder="Type your text here..."
+                    onkeyup="updateCases();translateText();"></textarea>
+            </div>
+
+            <div class="main-layout">
+
+                <div class="panel">
+                    <div id="cases"></div>
+                </div>
+
+                <div class="panel">
+
+                    <div class="translate-top">
+
+                        <select id="languageSelect" onchange="translateText()">
+                            <option value="ta">Tamil</option>
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="te">Telugu</option>
+                        </select>
+
+                        <button onclick="translateText()">Translate</button>
+
+                    </div>
+
+                    <div class="result-box translate-result-box">
+                        <div class="output" id="translatedText"></div>
+                        <button onclick="copyText('translatedText',this)">Copy</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+
+            const now = new Date();
+
+            document.getElementById("indiaTime").innerText =
+                now.toLocaleTimeString("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true
+                });
+
+            document.getElementById("indiaDate").innerText =
+                now.toLocaleDateString("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric"
+                });
+
+            document.getElementById("usTime").innerText =
+                now.toLocaleTimeString("en-US", {
+                    timeZone: "America/New_York",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true
+                });
+
+            document.getElementById("usDate").innerText =
+                now.toLocaleDateString("en-US", {
+                    timeZone: "America/New_York",
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric"
+                });
+
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        const caseList = [
+            ["Capitalize", "capitalizeText"],
+            ["UPPERCASE", "upperText"],
+            ["lowercase", "lowerText"],
+            ["camelCase", "camelText"],
+            ["PascalCase", "pascalText"],
+            ["snake_case", "snakeText"],
+            ["kebab-case", "kebabText"],
+            ["Title Case", "titleText"],
+            ["CONSTANT_CASE", "constantText"],
+            ["dot.case", "dotText"],
+            ["path/case", "pathText"],
+            ["Sentence case", "sentenceText"],
+            ["aLtErNaTiNg CaSe", "alternateText"],
+            ["iNVERSE cASE", "inverseText"],
+            ["Header-Case", "headerText"],
+            ["Train-Case", "trainText"],
+            ["flatcase", "flatText"],
+            ["UPPERFLATCASE", "upperFlatText"],
+            ["Reverse Case", "reverseText"],
+            ["URL Slug", "slugText"]
+        ];
+
+        const casesContainer = document.getElementById("cases");
+
+        caseList.forEach(item => {
+            casesContainer.innerHTML += `
+<div class="case-item">
+<div class="case-name">${item[0]}</div>
+<div class="result-box">
+<div class="output" id="${item[1]}"></div>
+<button onclick="copyText('${item[1]}',this)">Copy</button>
+</div>
+</div>
+`;
+        });
+
+        function capitalizeWords(text) {
+            return text.toLowerCase().split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+        }
+
+        function camelCase(text) {
+            return text.toLowerCase().split(" ").map((word, index) => index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1)).join("");
+        }
+
+        function pascalCase(text) {
+            return text.toLowerCase().split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("");
+        }
+
+        function snakeCase(text) {
+            return text.toLowerCase().replace(/\s+/g, "_");
+        }
+
+        function kebabCase(text) {
+            return text.toLowerCase().replace(/\s+/g, "-");
+        }
+
+        function constantCase(text) {
+            return text.toUpperCase().replace(/\s+/g, "_");
+        }
+
+        function dotCase(text) {
+            return text.toLowerCase().replace(/\s+/g, ".");
+        }
+
+        function pathCase(text) {
+            return text.toLowerCase().replace(/\s+/g, "/");
+        }
+
+        function sentenceCase(text) {
+            text = text.toLowerCase();
+            return text.charAt(0).toUpperCase() + text.slice(1);
+        }
+
+        function alternatingCase(text) {
+            return text.split("").map((char, index) => index % 2 === 0 ? char.toLowerCase() : char.toUpperCase()).join("");
+        }
+
+        function inverseCase(text) {
+            return text.split("").map(char => char === char.toUpperCase() ? char.toLowerCase() : char.toUpperCase()).join("");
+        }
+
+        function headerCase(text) {
+            return text.toLowerCase().split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("-");
+        }
+
+        function reverseCase(text) {
+            return text.split("").reverse().join("");
+        }
+
+        function slugCase(text) {
+            return text.toLowerCase().trim().replace(/\s+/g, "-");
+        }
+
+        function updateCases() {
+
+            let text = document.getElementById("inputText").value;
+
+            document.getElementById("capitalizeText").innerText = capitalizeWords(text);
+            document.getElementById("upperText").innerText = text.toUpperCase();
+            document.getElementById("lowerText").innerText = text.toLowerCase();
+            document.getElementById("camelText").innerText = camelCase(text);
+            document.getElementById("pascalText").innerText = pascalCase(text);
+            document.getElementById("snakeText").innerText = snakeCase(text);
+            document.getElementById("kebabText").innerText = kebabCase(text);
+            document.getElementById("titleText").innerText = capitalizeWords(text);
+            document.getElementById("constantText").innerText = constantCase(text);
+            document.getElementById("dotText").innerText = dotCase(text);
+            document.getElementById("pathText").innerText = pathCase(text);
+            document.getElementById("sentenceText").innerText = sentenceCase(text);
+            document.getElementById("alternateText").innerText = alternatingCase(text);
+            document.getElementById("inverseText").innerText = inverseCase(text);
+            document.getElementById("headerText").innerText = headerCase(text);
+            document.getElementById("trainText").innerText = headerCase(text);
+            document.getElementById("flatText").innerText = text.toLowerCase().replace(/\s+/g, "");
+            document.getElementById("upperFlatText").innerText = text.toUpperCase().replace(/\s+/g, "");
+            document.getElementById("reverseText").innerText = reverseCase(text);
+            document.getElementById("slugText").innerText = slugCase(text);
+
+        }
+
+        function copyText(id, button) {
+
+            let text = document.getElementById(id).innerText;
+
+            navigator.clipboard.writeText(text);
+
+            button.innerText = "Copied";
+            button.classList.add("copied");
+
+            setTimeout(() => {
+                button.innerText = "Copy";
+                button.classList.remove("copied");
+            }, 2000);
+
+        }
+
+        async function translateText() {
+
+            let text = document.getElementById("inputText").value;
+            let lang = document.getElementById("languageSelect").value;
+
+            if (!text) {
+                document.getElementById("translatedText").innerText = "";
+                return;
+            }
+
+            try {
+
+                let response = await fetch(
+                    `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${lang}&dt=t&q=${encodeURIComponent(text)}`
+                );
+
+                let data = await response.json();
+
+                let translated = data[0].map(item => item[0]).join("");
+
+                document.getElementById("translatedText").innerText = translated;
+
+            } catch (error) {
+
+                document.getElementById("translatedText").innerText = "Translation failed";
+
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>
