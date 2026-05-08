@@ -41,11 +41,11 @@ setInterval(updateClock, 1000);
 updateClock();
 
 const caseList = [
-    ["Capitalize", "capitalizeText"],
+    ["CamalCase", "capitalizeText"],
+    ["Sentence case", "sentenceText"],
     ["UPPERCASE", "upperText"],
     ["lowercase", "lowerText"],
     ["Title Case", "titleText"],
-    ["Sentence case", "sentenceText"],
     ["Reverse Case", "reverseText"],
 ];
 
