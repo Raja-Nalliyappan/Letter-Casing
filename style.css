@@ -68,7 +68,7 @@ body {
 }
 
 .container {
-    max-width: 1600px;
+    max-width: 1730px;
     margin: auto;
 }
 
@@ -82,7 +82,7 @@ textarea {
     outline: none;
     border-radius: 20px;
     padding: 22px;
-    font-size: 18px;
+    font-size: 16px;
     resize: vertical;
     background: #fff;
     line-height: 1.8;
@@ -139,7 +139,6 @@ select {
 
 .output {
     flex: 1;
-    font-size: 20px;
     line-height: 1.8;
     color: white;
     white-space: pre-wrap;
@@ -157,6 +156,7 @@ button {
     font-weight: bold;
     min-width: 110px;
     width: auto;
+    align-self: flex-start;
 }
 
 .copied {
